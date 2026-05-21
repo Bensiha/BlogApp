@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <title>Blog</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body { font-family: 'Segoe UI', sans-serif; background: #f5f5f5; color: #333; }
+        nav { background: #1a1a2e; padding: 15px 30px; display: flex; justify-content: space-between; align-items: center; }
+        nav h1 { color: #e94560; font-size: 1.5rem; }
+        nav a { color: #fff; text-decoration: none; background: #e94560; padding: 8px 16px; border-radius: 5px; font-size: 0.9rem; }
+        nav a:hover { background: #c73652; }
+        .container { max-width: 800px; margin: 40px auto; padding: 0 20px; }
+        .post-card { background: #fff; border-radius: 10px; padding: 25px; margin-bottom: 20px; box-shadow: 0 2px 8px rgba(0,0,0,0.08); }
+        .post-card h2 { color: #1a1a2e; margin-bottom: 10px; font-size: 1.4rem; }
+        .post-card p { color: #555; line-height: 1.7; margin-bottom: 15px; }
+        .post-meta { font-size: 0.8rem; color: #999; }
+        .empty { text-align: center; padding: 60px; color: #999; }
+    </style>
+</head>
+<body>
+<nav>
+    <h1>📝 BlogApp</h1>
+    <div>
+        <a href="/posts/create">Write Post</a>
+        &nbsp;
+        <a href="/logout">Logout</a>
+    </div>
+</nav>
+<div class="container">
+    <div th:if="${#lists.isEmpty(posts)}" class="empty">
+        <p>No posts yet. Be the first to write!</p>
+    </div>
+    <div th:each="post : ${posts}" class="post-card">
+        <h2 th:text="${post.title}"></h2>
+        <p th:text="${post.content}"></p>
+        <div class="post-meta">
+            By <strong th:text="${post.author.userName}"></strong>
+            &nbsp;•&nbsp;
+            <span th:text="${post.createdAt}"></span>
+        </div>
+    </div>
+</div>
+</body>
+</html>

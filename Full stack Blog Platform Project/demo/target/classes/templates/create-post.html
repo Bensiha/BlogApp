@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <title>Write a Post</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body { font-family: 'Segoe UI', sans-serif; background: #f5f5f5; }
+        nav { background: #1a1a2e; padding: 15px 30px; display: flex; justify-content: space-between; align-items: center; }
+        nav h1 { color: #e94560; font-size: 1.5rem; }
+        nav a { color: #fff; text-decoration: none; }
+        .container { max-width: 800px; margin: 40px auto; padding: 0 20px; }
+        .card { background: #fff; padding: 35px; border-radius: 12px; box-shadow: 0 4px 20px rgba(0,0,0,0.08); }
+        h2 { color: #1a1a2e; margin-bottom: 25px; }
+        label { display: block; margin-bottom: 6px; color: #555; font-size: 0.9rem; }
+        input, textarea { width: 100%; padding: 10px 14px; border: 1px solid #ddd; border-radius: 6px; margin-bottom: 20px; font-size: 1rem; font-family: inherit; }
+        input:focus, textarea:focus { outline: none; border-color: #e94560; }
+        button { padding: 12px 30px; background: #e94560; color: #fff; border: none; border-radius: 6px; font-size: 1rem; cursor: pointer; }
+        button:hover { background: #c73652; }
+    </style>
+</head>
+<body>
+<nav>
+    <h1>📝 BlogApp</h1>
+    <a href="/home">← Back to Home</a>
+</nav>
+<div class="container">
+    <div class="card">
+        <h2>Write a New Post</h2>
+        <form th:action="@{/posts/create}" method="post">
+            <label>Title</label>
+            <input type="text" name="title" placeholder="Enter your title..." required/>
+            <label>Content</label>
+            <textarea name="content" rows="12" placeholder="Write your post here..." required></textarea>
+            <button type="submit">Publish</button>
+        </form>
+    </div>
+</div>
+</body>
+</html>
